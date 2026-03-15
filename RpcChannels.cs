@@ -43,9 +43,8 @@ namespace ValheimEssentials
             ZPackage pkg = new ZPackage();
             pkg.Write(player.GetPlayerName());  // requesterName
             pkg.Write(targetQuery);             // targetNameQuery
-            ZRoutedRpc.instance.InvokeRoutedRpc(
-                ZRoutedRpc.instance.GetServerPeerID(),
-                "VE_TpaRequest", pkg);
+            long serverPeerUid = GetServerPeerUid();
+            ZRoutedRpc.instance.InvokeRoutedRPC(serverPeerUid, "VE_TpaRequest", pkg);
         }
 
         /// <summary>
@@ -55,9 +54,29 @@ namespace ValheimEssentials
         public static void SendTpaAccept()
         {
             ZPackage pkg = new ZPackage();
-            ZRoutedRpc.instance.InvokeRoutedRpc(
-                ZRoutedRpc.instance.GetServerPeerID(),
-                "VE_TpaAccept", pkg);
+            long serverPeerUid = GetServerPeerUid();
+            ZRoutedRpc.instance.InvokeRoutedRPC(serverPeerUid, "VE_TpaAccept", pkg);
+        }
+
+        /// <summary>
+        /// Retorna o UID do server peer. Em dedicated server usa GetServerPeer().
+        /// Em P2P (host), o servidor e o proprio jogador, entao usa m_uid do proprio ZNet.
+        /// </summary>
+        private static long GetServerPeerUid()
+        {
+            if (ZNet.instance.IsServer())
+            {
+                // Somos o host — enviamos o RPC para nos mesmos
+                return ZNet.instance.GetUID();
+            }
+
+            ZNetPeer serverPeer = ZNet.instance.GetServerPeer();
+            if (serverPeer != null)
+                return serverPeer.m_uid;
+
+            // Fallback: tenta enviar para todos (ultimo recurso)
+            Plugin.Log.LogWarning("[ValheimEssentials] GetServerPeerUid: server peer nao encontrado, usando GetUID()");
+            return ZNet.instance.GetUID();
         }
 
         // -------------------------------------------------------------------------
@@ -84,15 +103,15 @@ namespace ValheimEssentials
 
             if (matches.Count > 1)
             {
-                string names = string.Join(", ", matches.Select(p => p.m_playerName));
+                string names = string.Join(", ", matches.Select(p => p.PlayerName));
                 SendNotifyError(sender, $"Multiplos jogadores encontrados: {names}. Seja mais especifico!");
                 return;
             }
 
-            ZNetPeer targetPeer = matches[0];
+            PlayerMatch target = matches[0];
 
             // Self-TPA guard (server-side belt-and-suspenders)
-            if (targetPeer.m_uid == sender)
+            if (target.PeerUid == sender)
             {
                 SendNotifyError(sender, "Voce nao pode se teleportar para si mesmo!");
                 return;
@@ -110,8 +129,8 @@ namespace ValheimEssentials
             {
                 RequesterPeerUid = sender,
                 RequesterName    = requesterName,
-                TargetPeerUid    = targetPeer.m_uid,
-                TargetName       = targetPeer.m_playerName,
+                TargetPeerUid    = target.PeerUid,
+                TargetName       = target.PlayerName,
                 ExpiresAt        = DateTime.UtcNow.AddSeconds(60)
             };
 
@@ -121,13 +140,13 @@ namespace ValheimEssentials
             ZPackage notifyTarget = new ZPackage();
             notifyTarget.Write((byte)2);
             notifyTarget.Write(requesterName);
-            ZRoutedRpc.instance.InvokeRoutedRpc(targetPeer.m_uid, "VE_TpaNotify", notifyTarget);
+            ZRoutedRpc.instance.InvokeRoutedRPC(target.PeerUid, "VE_TpaNotify", notifyTarget);
 
             // Confirm to requester (type 1: request sent)
             ZPackage notifyRequester = new ZPackage();
             notifyRequester.Write((byte)1);
-            notifyRequester.Write(targetPeer.m_playerName);
-            ZRoutedRpc.instance.InvokeRoutedRpc(sender, "VE_TpaNotify", notifyRequester);
+            notifyRequester.Write(target.PlayerName);
+            ZRoutedRpc.instance.InvokeRoutedRPC(sender, "VE_TpaNotify", notifyRequester);
 
             // Start expiry coroutine (60s)
             Plugin.Instance.StartCoroutine(TpaManager.ExpireAfterDelay(sender, 60f));
@@ -175,13 +194,13 @@ namespace ValheimEssentials
             ZPackage execPkg = new ZPackage();
             execPkg.Write(targetPos);
             execPkg.Write(req.TargetName);
-            ZRoutedRpc.instance.InvokeRoutedRpc(req.RequesterPeerUid, "VE_TpaExecute", execPkg);
+            ZRoutedRpc.instance.InvokeRoutedRPC(req.RequesterPeerUid, "VE_TpaExecute", execPkg);
 
             // Notify target (type 3: requester was teleported)
             ZPackage notifyTarget = new ZPackage();
             notifyTarget.Write((byte)3);
             notifyTarget.Write(req.RequesterName);
-            ZRoutedRpc.instance.InvokeRoutedRpc(sender, "VE_TpaNotify", notifyTarget);
+            ZRoutedRpc.instance.InvokeRoutedRPC(sender, "VE_TpaNotify", notifyTarget);
         }
 
         // -------------------------------------------------------------------------
@@ -259,14 +278,40 @@ namespace ValheimEssentials
 
         /// <summary>
         /// Busca peers conectados cujo nome contenha a query (case-insensitive, partial match).
-        /// Usa ZNet.instance.GetPeers() — correto para server-side; nunca Player.GetAllPlayers().
+        /// Em P2P, o host nao aparece em GetPeers(), entao verificamos separadamente.
+        /// Retorna lista de (peerUid, playerName) para funcionar tanto com peers quanto com o host.
         /// </summary>
-        private static List<ZNetPeer> FindByNameQuery(string query)
+        private static List<PlayerMatch> FindByNameQuery(string query)
         {
             string q = query.ToLowerInvariant();
+            var results = new List<PlayerMatch>();
+
+            // Busca em peers remotos (funciona em dedicated e P2P)
             var peers = ZNet.instance.GetPeers();
-            return peers.Where(p =>
-                p.m_playerName.ToLowerInvariant().Contains(q)).ToList();
+            foreach (var p in peers)
+            {
+                if (p.m_playerName != null && p.m_playerName.ToLowerInvariant().Contains(q))
+                    results.Add(new PlayerMatch { PeerUid = p.m_uid, PlayerName = p.m_playerName });
+            }
+
+            // Em P2P, o host nao esta em GetPeers() — verifica separadamente
+            if (ZNet.instance.IsServer() && Player.m_localPlayer != null)
+            {
+                string hostName = Player.m_localPlayer.GetPlayerName();
+                if (hostName != null && hostName.ToLowerInvariant().Contains(q))
+                    results.Add(new PlayerMatch { PeerUid = ZNet.instance.GetUID(), PlayerName = hostName });
+            }
+
+            return results;
+        }
+
+        /// <summary>
+        /// Resultado de busca de jogador — funciona tanto pra peers quanto pro host.
+        /// </summary>
+        public struct PlayerMatch
+        {
+            public long PeerUid;
+            public string PlayerName;
         }
 
         /// <summary>
@@ -277,7 +322,7 @@ namespace ValheimEssentials
             ZPackage pkg = new ZPackage();
             pkg.Write((byte)0);
             pkg.Write(errorMessage);
-            ZRoutedRpc.instance.InvokeRoutedRpc(peerUid, "VE_TpaNotify", pkg);
+            ZRoutedRpc.instance.InvokeRoutedRPC(peerUid, "VE_TpaNotify", pkg);
         }
     }
 }

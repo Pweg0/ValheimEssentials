@@ -17,7 +17,7 @@ namespace ValheimEssentials
 
         private static string GetSavePath()
         {
-            string worldName = ZNet.instance != null ? ZNet.m_world?.m_name ?? "unknown" : "unknown";
+            string worldName = ZNet.instance != null ? ZNet.instance.GetWorldName() : "unknown";
             string dir = Path.Combine(BepInEx.Paths.ConfigPath, "ValheimEssentials");
             Directory.CreateDirectory(dir);
             return Path.Combine(dir, $"homes_{worldName}.txt");

@@ -98,12 +98,12 @@ namespace ValheimEssentials
             // Notify requester: "Pedido de TP para <TargetName> expirou"
             ZPackage pkgR = new ZPackage();
             pkgR.Write(req.TargetName);
-            ZRoutedRpc.instance.InvokeRoutedRpc(req.RequesterPeerUid, "VE_TpaExpireRequester", pkgR);
+            ZRoutedRpc.instance.InvokeRoutedRPC(req.RequesterPeerUid, "VE_TpaExpireRequester", pkgR);
 
             // Notify target: "Pedido de TP de <RequesterName> expirou"
             ZPackage pkgT = new ZPackage();
             pkgT.Write(req.RequesterName);
-            ZRoutedRpc.instance.InvokeRoutedRpc(req.TargetPeerUid, "VE_TpaExpireTarget", pkgT);
+            ZRoutedRpc.instance.InvokeRoutedRPC(req.TargetPeerUid, "VE_TpaExpireTarget", pkgT);
         }
     }
 }

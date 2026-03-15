@@ -9,7 +9,7 @@ namespace ValheimEssentials
     /// Ponto unico de interceptacao de comandos do chat.
     /// Nenhuma outra classe deve registrar um patch em Chat.InputText.
     /// </summary>
-    [HarmonyPatch(typeof(Chat), nameof(Chat.InputText))]
+    [HarmonyPatch(typeof(Chat), "InputText")]
     public static class CommandRouter
     {
         private static bool Prefix(Chat __instance)
@@ -29,7 +29,16 @@ namespace ValheimEssentials
 
             string[] parts = stripped.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             string cmd = parts[0].ToLowerInvariant();
-            string[] args = parts.Length > 1 ? parts[1..] : Array.Empty<string>();
+            string[] args;
+            if (parts.Length > 1)
+            {
+                args = new string[parts.Length - 1];
+                Array.Copy(parts, 1, args, 0, parts.Length - 1);
+            }
+            else
+            {
+                args = Array.Empty<string>();
+            }
 
             Dispatch(cmd, args);
             return false; // suppress — do not send as chat message
@@ -166,7 +175,7 @@ namespace ValheimEssentials
     /// <summary>
     /// Carrega os dados de homes quando o mundo inicia.
     /// </summary>
-    [HarmonyPatch(typeof(ZNet), nameof(ZNet.Start))]
+    [HarmonyPatch(typeof(ZNet), "Awake")]
     public static class ZNet_Start_Patch
     {
         private static void Postfix()
