@@ -128,6 +128,34 @@ namespace ValheimEssentials
                     break;
                 }
 
+                case "tpa":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    if (args.Length == 0)
+                    {
+                        FeedbackHelper.SendError("Uso: /tpa <jogador>");
+                        return;
+                    }
+                    string targetQuery = string.Join(" ", args);
+                    // Client-side self-TPA fast-fail
+                    if (targetQuery.Equals(player.GetPlayerName(), StringComparison.OrdinalIgnoreCase))
+                    {
+                        FeedbackHelper.SendError("Voce nao pode se teleportar para si mesmo!");
+                        return;
+                    }
+                    RpcChannels.SendTpaRequest(player, targetQuery);
+                    break;
+                }
+
+                case "tpaccept":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    RpcChannels.SendTpaAccept();
+                    break;
+                }
+
                 default:
                     FeedbackHelper.Send($"Comando desconhecido: <color=yellow>/{cmd}</color>. Use /ajuda para ver os comandos.");
                     break;
@@ -144,7 +172,8 @@ namespace ValheimEssentials
         private static void Postfix()
         {
             HomeManager.Load();
-            Plugin.Log.LogInfo("[ValheimEssentials] Dados de homes carregados.");
+            RpcChannels.Register();
+            Plugin.Log.LogInfo("[ValheimEssentials] Dados de homes carregados e RPCs registrados.");
         }
     }
 }
