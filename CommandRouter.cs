@@ -126,14 +126,17 @@ namespace ValheimEssentials
                 {
                     Player player = Player.m_localPlayer;
                     if (player == null) return;
-                    Vector3? pos = BackManager.GetLastPosition(player);
+                    Vector3? pos = BackManager.GetLastPosition(player, out BackManager.PositionType posType);
                     if (pos == null)
                     {
                         FeedbackHelper.SendError("Nenhuma posição anterior salva. Use um teleporte primeiro!");
                         return;
                     }
                     TeleportHelper.Teleport(player, pos.Value);
-                    FeedbackHelper.Send("Teleportado para a posição anterior!");
+                    if (posType == BackManager.PositionType.Death)
+                        FeedbackHelper.Send("Teleportado para o local da sua morte!");
+                    else
+                        FeedbackHelper.Send("Teleportado para a posicao anterior!");
                     break;
                 }
 
@@ -183,6 +186,23 @@ namespace ValheimEssentials
             HomeManager.Load();
             RpcChannels.Register();
             Plugin.Log.LogInfo("[ValheimEssentials] Dados de homes carregados e RPCs registrados.");
+        }
+    }
+
+    /// <summary>
+    /// Salva a posição de morte do jogador local para permitir /back após a morte.
+    /// Só dispara para o jogador local — ignora monstros, NPCs e outros jogadores.
+    /// </summary>
+    [HarmonyPatch(typeof(Character), "OnDeath")]
+    public static class Character_OnDeath_Patch
+    {
+        private static void Postfix(Character __instance)
+        {
+            Player player = __instance as Player;
+            if (player == null || player != Player.m_localPlayer) return;
+
+            BackManager.SavePosition(player, BackManager.PositionType.Death);
+            FeedbackHelper.Send("Posicao de morte salva. Use /back para voltar!");
         }
     }
 }
