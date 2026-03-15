@@ -71,9 +71,9 @@ completed: 2026-03-15
 Each task was committed atomically:
 
 1. **Task 1: Add /tpa and /tpaccept cases to CommandRouter and register RPCs in ZNet_Start_Patch** - `855490d` (feat)
-2. **Task 2: Human verification checkpoint** - Pending human review
+2. **Task 2: Human verification checkpoint** - Approved by user (2026-03-15)
 
-**Plan metadata:** (docs commit below)
+**Plan metadata:** `df640db` (docs: complete CommandRouter TPA wiring plan)
 
 ## Files Created/Modified
 
@@ -101,8 +101,8 @@ None - no external service configuration required.
 
 - Full TPA system is now implemented across all 3 files: TpaManager.cs + RpcChannels.cs + CommandRouter.cs
 - The complete /tpa flow is wired: player types /tpa <name> -> CommandRouter routes to RpcChannels.SendTpaRequest -> server validates and notifies both parties -> target types /tpaccept -> server teleports requester
-- Human code review (Task 2 checkpoint) needed before declaring Phase 3 complete
-- No blockers for Phase 4 (advanced features) other than human approval of TPA implementation
+- Human code review (Task 2 checkpoint) approved on 2026-03-15 — Phase 3 is complete
+- No blockers for Phase 4 (RTP and Death Hook) — full TPA implementation approved and committed
 
 ---
 *Phase: 03-tpa*

@@ -48,7 +48,7 @@ Plans:
 **Plans:** 1/1 plans complete
 
 Plans:
-- [ ] 02-01-PLAN.md — Create TeleportHelper wrapper and wire all 5 commands into CommandRouter
+- [x] 02-01-PLAN.md — Create TeleportHelper wrapper and wire all 5 commands into CommandRouter
 
 ### Phase 3: TPA
 **Goal**: Players can request teleport to another online player, who can accept, and the teleport executes across clients via server-authoritative RPC
@@ -62,8 +62,8 @@ Plans:
 **Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 03-01-PLAN.md — Create TpaManager (request state + expiry) and RpcChannels (6 ZRoutedRpc handlers)
-- [ ] 03-02-PLAN.md — Wire /tpa and /tpaccept into CommandRouter and register RPCs in ZNet_Start_Patch
+- [x] 03-01-PLAN.md — Create TpaManager (request state + expiry) and RpcChannels (6 ZRoutedRpc handlers)
+- [x] 03-02-PLAN.md — Wire /tpa and /tpaccept into CommandRouter and register RPCs in ZNet_Start_Patch
 
 ### Phase 4: RTP and Death Hook
 **Goal**: Players can teleport to a random safe world location, and /back works after death in addition to manual teleports
