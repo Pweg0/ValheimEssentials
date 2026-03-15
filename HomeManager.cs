@@ -46,6 +46,16 @@ namespace ValheimEssentials
             Load();
         }
 
+        /// <summary>
+        /// Reseta o flag de carregamento para forçar reload na próxima operação.
+        /// Chamado quando o jogador entra em um mundo (ZNet.Awake).
+        /// </summary>
+        public static void Reset()
+        {
+            _loaded = false;
+            PlayerHomes.Clear();
+        }
+
         public static void Load()
         {
             PlayerHomes.Clear();
