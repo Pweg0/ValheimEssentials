@@ -31,9 +31,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### RTP
 
-- [ ] **RTP-01**: User can teleport to a random valid world coordinate with /rtp
-- [ ] **RTP-02**: Random position avoids ocean and uses safe terrain height
-- [ ] **RTP-03**: Uses distantTeleport flag to handle unloaded zones properly
+- [x] **RTP-01**: User can teleport to a random valid world coordinate with /rtp
+- [x] **RTP-02**: Random position avoids ocean and uses safe terrain height
+- [x] **RTP-03**: Uses distantTeleport flag to handle unloaded zones properly
 
 ### TPA
 
@@ -81,9 +81,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | BACK-01 | Phase 2 | Complete |
 | BACK-02 | Phase 2 | Complete |
 | BACK-03 | Phase 4 | Complete |
-| RTP-01 | Phase 4 | Pending |
-| RTP-02 | Phase 4 | Pending |
-| RTP-03 | Phase 4 | Pending |
+| RTP-01 | Phase 4 | Complete |
+| RTP-02 | Phase 4 | Complete |
+| RTP-03 | Phase 4 | Complete |
 | TPA-01 | Phase 3 | Complete |
 | TPA-02 | Phase 3 | Complete |
 | TPA-03 | Phase 3 | Complete |

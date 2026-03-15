@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-03-15T21:21:06.345Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-03-15T21:24:28.686Z"
 last_activity: 2026-03-15 — Phase 3 TPA fully implemented and approved
 progress:
   total_phases: 4
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 7
-  completed_plans: 6
+  completed_plans: 7
   percent: 75
 ---
 
@@ -56,6 +56,7 @@ Progress: [███████░░░] 75%
 | Phase 03-tpa P01 | 2 | 2 tasks | 2 files |
 | Phase 03-tpa P02 | 5 | 1 tasks | 1 files |
 | Phase 04-rtp-and-death-hook P01 | 8 | 2 tasks | 3 files |
+| Phase 04-rtp-and-death-hook P02 | 8 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -79,6 +80,8 @@ Recent decisions affecting current work:
 - [Phase 03-tpa]: RpcChannels.Register() called in ZNet_Start_Patch.Postfix (not Plugin.Awake) — ZRoutedRpc.instance is null until ZNet.Start completes
 - [Phase 04-rtp-and-death-hook]: Character_OnDeath_Patch uses double guard (as Player + m_localPlayer) to fire only for local player deaths
 - [Phase 04-rtp-and-death-hook]: BackManager.PositionType nested public enum with default parameter SavePosition(player, type=Teleport) — zero breaking changes
+- [Phase 04-rtp-and-death-hook]: Use groundY < 30f for ocean detection in RTP instead of biome API (HIGH confidence path, avoids MEDIUM confidence GetBiome)
+- [Phase 04-rtp-and-death-hook]: RTP config defaults updated to 1000/5000 (was 500/3000) for better exploration range; existing users must update cfg manually
 
 ### Pending Todos
 
@@ -93,6 +96,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T21:21:06.338Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-03-15T21:24:28.677Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None
