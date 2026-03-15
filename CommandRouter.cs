@@ -175,16 +175,7 @@ namespace ValheimEssentials
 
                     float minR = Plugin.RtpMinRange.Value;
                     float maxR = Plugin.RtpMaxRange.Value;
-                    Vector3? safePos = RtpManager.FindSafePosition(minR, maxR);
-
-                    if (safePos == null)
-                    {
-                        FeedbackHelper.SendError("Nao foi possivel encontrar uma posicao segura. Tente novamente!");
-                        return;
-                    }
-
-                    TeleportHelper.Teleport(player, safePos.Value);
-                    FeedbackHelper.Send("Teleportado para uma posicao aleatoria!");
+                    RtpManager.StartSearch(player, minR, maxR);
                     break;
                 }
 
