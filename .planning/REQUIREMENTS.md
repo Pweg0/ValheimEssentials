@@ -17,16 +17,16 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Homes
 
-- [ ] **HOME-01**: User can save current position as a named home with /sethome <name>
-- [ ] **HOME-02**: User can teleport to a saved home with /home <name>
-- [ ] **HOME-03**: User can delete a saved home with /delhome <name>
-- [ ] **HOME-04**: User can list all saved homes with /homes
-- [ ] **HOME-05**: Homes persist between server restarts (saved per-world)
+- [x] **HOME-01**: User can save current position as a named home with /sethome <name>
+- [x] **HOME-02**: User can teleport to a saved home with /home <name>
+- [x] **HOME-03**: User can delete a saved home with /delhome <name>
+- [x] **HOME-04**: User can list all saved homes with /homes
+- [x] **HOME-05**: Homes persist between server restarts (saved per-world)
 
 ### Back
 
-- [ ] **BACK-01**: User can return to last position before any teleport with /back
-- [ ] **BACK-02**: Last position is saved automatically before every teleport (home, rtp, tpa)
+- [x] **BACK-01**: User can return to last position before any teleport with /back
+- [x] **BACK-02**: Last position is saved automatically before every teleport (home, rtp, tpa)
 - [ ] **BACK-03**: Last position is saved on player death
 
 ### RTP
@@ -73,13 +73,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUND-03 | Phase 1 | Complete |
 | FOUND-04 | Phase 1 | Complete |
 | FOUND-05 | Phase 1 | Complete |
-| HOME-01 | Phase 2 | Pending |
-| HOME-02 | Phase 2 | Pending |
-| HOME-03 | Phase 2 | Pending |
-| HOME-04 | Phase 2 | Pending |
-| HOME-05 | Phase 2 | Pending |
-| BACK-01 | Phase 2 | Pending |
-| BACK-02 | Phase 2 | Pending |
+| HOME-01 | Phase 2 | Complete |
+| HOME-02 | Phase 2 | Complete |
+| HOME-03 | Phase 2 | Complete |
+| HOME-04 | Phase 2 | Complete |
+| HOME-05 | Phase 2 | Complete |
+| BACK-01 | Phase 2 | Complete |
+| BACK-02 | Phase 2 | Complete |
 | BACK-03 | Phase 4 | Pending |
 | RTP-01 | Phase 4 | Pending |
 | RTP-02 | Phase 4 | Pending |

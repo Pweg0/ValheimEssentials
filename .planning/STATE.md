@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 2 context gathered
-last_updated: "2026-03-15T19:31:34.410Z"
+stopped_at: Completed 02-local-commands-01-PLAN.md
+last_updated: "2026-03-15T19:46:36.848Z"
 last_activity: 2026-03-15 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
-  completed_phases: 1
-  total_plans: 2
-  completed_plans: 2
+  completed_phases: 2
+  total_plans: 3
+  completed_plans: 3
   percent: 0
 ---
 
@@ -52,6 +52,7 @@ Progress: [░░░░░░░░░░] 0%
 *Updated after each plan completion*
 | Phase 01-foundation P02 | 2 | 2 tasks | 2 files |
 | Phase 01-foundation P01 | 88 | 3 tasks | 3 files |
+| Phase 02-local-commands P01 | 2 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,8 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: Steam ID keying via GetPlayerID().ToString() in HomeManager and BackManager prevents data collision and survives name changes
 - [Phase 01-foundation]: Atomic save pattern: write to .tmp, then File.Replace() or File.Move() — prevents corruption on crash
 - [Phase 01-foundation]: All cooldown defaults are 0 (disabled) — operators opt-in rather than opt-out
+- [Phase 02-local-commands]: TeleportHelper is the only caller of Player.TeleportTo() — all commands go through TeleportHelper.Teleport()
+- [Phase 02-local-commands]: distantTeleport:true hardcoded in TeleportHelper — required for safe teleport to unloaded zones
 
 ### Pending Todos
 
@@ -81,6 +84,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T19:31:34.403Z
-Stopped at: Phase 2 context gathered
-Resume file: .planning/phases/02-local-commands/02-CONTEXT.md
+Last session: 2026-03-15T19:46:36.845Z
+Stopped at: Completed 02-local-commands-01-PLAN.md
+Resume file: None

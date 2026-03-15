@@ -13,7 +13,7 @@ ValheimEssentials goes from a project with partially-scaffolded but buggy C# fil
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Safe plugin entry point, Steam ID keying, and single CommandRouter scaffold (completed 2026-03-15)
-- [ ] **Phase 2: Local Commands** - Homes system and /back fully working with persistence
+- [x] **Phase 2: Local Commands** - Homes system and /back fully working with persistence (completed 2026-03-15)
 - [ ] **Phase 3: TPA** - Cross-client teleport requests via ZRoutedRpc with auto-expiry
 - [ ] **Phase 4: RTP and Death Hook** - Random teleport with safe coordinate validation and death position tracking
 
@@ -45,7 +45,7 @@ Plans:
   3. Player can type /delhome base and the home is removed from /homes output
   4. After any teleport, player can type /back and return to the position they were at before the teleport
   5. Home data file uses atomic write (temp + rename) — a crash mid-write does not corrupt the save file
-**Plans:** 1 plan
+**Plans:** 1/1 plans complete
 
 Plans:
 - [ ] 02-01-PLAN.md — Create TeleportHelper wrapper and wire all 5 commands into CommandRouter
@@ -80,6 +80,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete   | 2026-03-15 |
-| 2. Local Commands | 0/1 | In progress | - |
+| 2. Local Commands | 1/1 | Complete   | 2026-03-15 |
 | 3. TPA | 0/? | Not started | - |
 | 4. RTP and Death Hook | 0/? | Not started | - |
