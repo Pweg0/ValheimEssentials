@@ -9,11 +9,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation
 
-- [ ] **FOUND-01**: Mod loads as BepInEx 5.x plugin with correct metadata
-- [ ] **FOUND-02**: Chat commands intercepted via Harmony patch on chat input method
-- [ ] **FOUND-03**: Player data keyed by Steam ID (not player name) for all persistence
-- [ ] **FOUND-04**: All commands provide chat feedback messages (success, error, usage)
-- [ ] **FOUND-05**: Home data persists to disk with atomic writes (temp file + rename)
+- [x] **FOUND-01**: Mod loads as BepInEx 5.x plugin with correct metadata
+- [x] **FOUND-02**: Chat commands intercepted via Harmony patch on chat input method
+- [x] **FOUND-03**: Player data keyed by Steam ID (not player name) for all persistence
+- [x] **FOUND-04**: All commands provide chat feedback messages (success, error, usage)
+- [x] **FOUND-05**: Home data persists to disk with atomic writes (temp file + rename)
 
 ### Homes
 
@@ -68,11 +68,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
-| FOUND-03 | Phase 1 | Pending |
-| FOUND-04 | Phase 1 | Pending |
-| FOUND-05 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
+| FOUND-03 | Phase 1 | Complete |
+| FOUND-04 | Phase 1 | Complete |
+| FOUND-05 | Phase 1 | Complete |
 | HOME-01 | Phase 2 | Pending |
 | HOME-02 | Phase 2 | Pending |
 | HOME-03 | Phase 2 | Pending |

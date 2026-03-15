@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 1 context gathered
-last_updated: "2026-03-15T19:00:38.704Z"
+stopped_at: Completed 01-foundation-01-PLAN.md
+last_updated: "2026-03-15T19:21:40.949Z"
 last_activity: 2026-03-15 — Roadmap created, ready to begin Phase 1 planning
 progress:
   total_phases: 4
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
   percent: 0
 ---
 
@@ -50,6 +50,8 @@ Progress: [░░░░░░░░░░] 0%
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 01-foundation P02 | 2 | 2 tasks | 2 files |
+| Phase 01-foundation P01 | 88 | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -61,6 +63,10 @@ Recent decisions affecting current work:
 - Foundation: Steam ID keying must fix HomeManager and BackManager before any command work — data corruption risk
 - Foundation: Single Harmony Prefix on Chat.InputText via CommandRouter — never per-command patches
 - Phase 3 (TPA): ZRoutedRpc registration timing on dedicated vs. P2P should be validated with a minimal RPC test before building full TPA flow
+- [Phase 01-foundation]: Single Harmony Prefix on Chat.InputText via CommandRouter — all future commands add cases to Dispatch(), never new patches
+- [Phase 01-foundation]: Steam ID keying via GetPlayerID().ToString() in HomeManager and BackManager prevents data collision and survives name changes
+- [Phase 01-foundation]: Atomic save pattern: write to .tmp, then File.Replace() or File.Move() — prevents corruption on crash
+- [Phase 01-foundation]: All cooldown defaults are 0 (disabled) — operators opt-in rather than opt-out
 
 ### Pending Todos
 
@@ -75,6 +81,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T19:00:38.678Z
-Stopped at: Phase 1 context gathered
-Resume file: .planning/phases/01-foundation/01-CONTEXT.md
+Last session: 2026-03-15T19:21:40.942Z
+Stopped at: Completed 01-foundation-01-PLAN.md
+Resume file: None
