@@ -1,0 +1,9 @@
+{
+    "name": "ValheimEssentials",
+    "version_number": "1.0.0",
+    "website_url": "https://github.com/Pweg0/ValheimEssentials",
+    "description": "FTB Essentials for Valheim - /home, /sethome, /back, /tpa, /tpaccept, /rtp commands via chat. No cooldowns, no warmup. Built for private servers.",
+    "dependencies": [
+        "denikson-BepInExPack_Valheim-5.4.2202"
+    ]
+}
