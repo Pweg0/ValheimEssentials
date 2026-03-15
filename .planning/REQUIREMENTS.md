@@ -37,10 +37,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### TPA
 
-- [ ] **TPA-01**: User can request teleport to another player with /tpa <player>
-- [ ] **TPA-02**: Target player can accept with /tpaccept
-- [ ] **TPA-03**: Unanswered TPA requests expire automatically after a timeout
-- [ ] **TPA-04**: TPA works across clients via server-routed RPC (ZRoutedRpc)
+- [x] **TPA-01**: User can request teleport to another player with /tpa <player>
+- [x] **TPA-02**: Target player can accept with /tpaccept
+- [x] **TPA-03**: Unanswered TPA requests expire automatically after a timeout
+- [x] **TPA-04**: TPA works across clients via server-routed RPC (ZRoutedRpc)
 
 ## v2 Requirements
 
@@ -84,10 +84,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | RTP-01 | Phase 4 | Pending |
 | RTP-02 | Phase 4 | Pending |
 | RTP-03 | Phase 4 | Pending |
-| TPA-01 | Phase 3 | Pending |
-| TPA-02 | Phase 3 | Pending |
-| TPA-03 | Phase 3 | Pending |
-| TPA-04 | Phase 3 | Pending |
+| TPA-01 | Phase 3 | Complete |
+| TPA-02 | Phase 3 | Complete |
+| TPA-03 | Phase 3 | Complete |
+| TPA-04 | Phase 3 | Complete |
 
 **Coverage:**
 - v1 requirements: 20 total

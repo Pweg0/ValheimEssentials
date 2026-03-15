@@ -59,7 +59,7 @@ Plans:
   2. PlayerB types /tpaccept and Player A teleports to PlayerB's location
   3. If PlayerB does not type /tpaccept within the timeout, the request disappears with no memory leak
   4. TPA works on a dedicated server (not just P2P) — both players are teleported correctly via ZRoutedRpc
-**Plans:** 2 plans
+**Plans:** 1/2 plans executed
 
 Plans:
 - [ ] 03-01-PLAN.md — Create TpaManager (request state + expiry) and RpcChannels (6 ZRoutedRpc handlers)
@@ -85,5 +85,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete   | 2026-03-15 |
 | 2. Local Commands | 1/1 | Complete   | 2026-03-15 |
-| 3. TPA | 0/2 | Planning complete | - |
+| 3. TPA | 1/2 | In Progress|  |
 | 4. RTP and Death Hook | 0/? | Not started | - |
