@@ -1,0 +1,99 @@
+# Requirements: ValheimEssentials
+
+**Defined:** 2026-03-15
+**Core Value:** Players can quickly teleport around the world using simple chat commands — no friction, no waiting.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Foundation
+
+- [ ] **FOUND-01**: Mod loads as BepInEx 5.x plugin with correct metadata
+- [ ] **FOUND-02**: Chat commands intercepted via Harmony patch on chat input method
+- [ ] **FOUND-03**: Player data keyed by Steam ID (not player name) for all persistence
+- [ ] **FOUND-04**: All commands provide chat feedback messages (success, error, usage)
+- [ ] **FOUND-05**: Home data persists to disk with atomic writes (temp file + rename)
+
+### Homes
+
+- [ ] **HOME-01**: User can save current position as a named home with /sethome <name>
+- [ ] **HOME-02**: User can teleport to a saved home with /home <name>
+- [ ] **HOME-03**: User can delete a saved home with /delhome <name>
+- [ ] **HOME-04**: User can list all saved homes with /homes
+- [ ] **HOME-05**: Homes persist between server restarts (saved per-world)
+
+### Back
+
+- [ ] **BACK-01**: User can return to last position before any teleport with /back
+- [ ] **BACK-02**: Last position is saved automatically before every teleport (home, rtp, tpa)
+- [ ] **BACK-03**: Last position is saved on player death
+
+### RTP
+
+- [ ] **RTP-01**: User can teleport to a random valid world coordinate with /rtp
+- [ ] **RTP-02**: Random position avoids ocean and uses safe terrain height
+- [ ] **RTP-03**: Uses distantTeleport flag to handle unloaded zones properly
+
+### TPA
+
+- [ ] **TPA-01**: User can request teleport to another player with /tpa <player>
+- [ ] **TPA-02**: Target player can accept with /tpaccept
+- [ ] **TPA-03**: Unanswered TPA requests expire automatically after a timeout
+- [ ] **TPA-04**: TPA works across clients via server-routed RPC (ZRoutedRpc)
+
+## v2 Requirements
+
+### Quality of Life
+
+- **QOL-01**: Configurable max number of homes per player
+- **QOL-02**: Configurable TPA expiry timeout
+- **QOL-03**: Configurable RTP radius range
+
+## Out of Scope
+
+| Feature | Reason |
+|---------|--------|
+| Warmup timers | Private friend server, no balance needed |
+| Cooldowns | Private friend server, no balance needed |
+| Permission system / ranks | All players are equal on friend server |
+| GUI / UI panels | Chat commands only, keeps it simple |
+| Console commands (F5) | Chat is more natural for players |
+| /tpdeny command | Requests auto-expire, simpler UX |
+| Jotunn dependency | Unnecessary for this scope, adds install burden |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| FOUND-01 | — | Pending |
+| FOUND-02 | — | Pending |
+| FOUND-03 | — | Pending |
+| FOUND-04 | — | Pending |
+| FOUND-05 | — | Pending |
+| HOME-01 | — | Pending |
+| HOME-02 | — | Pending |
+| HOME-03 | — | Pending |
+| HOME-04 | — | Pending |
+| HOME-05 | — | Pending |
+| BACK-01 | — | Pending |
+| BACK-02 | — | Pending |
+| BACK-03 | — | Pending |
+| RTP-01 | — | Pending |
+| RTP-02 | — | Pending |
+| RTP-03 | — | Pending |
+| TPA-01 | — | Pending |
+| TPA-02 | — | Pending |
+| TPA-03 | — | Pending |
+| TPA-04 | — | Pending |
+
+**Coverage:**
+- v1 requirements: 20 total
+- Mapped to phases: 0
+- Unmapped: 20 ⚠️
+
+---
+*Requirements defined: 2026-03-15*
+*Last updated: 2026-03-15 after initial definition*
