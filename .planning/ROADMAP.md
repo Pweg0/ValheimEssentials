@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Safe plugin entry point, Steam ID keying, and single CommandRouter scaffold (completed 2026-03-15)
 - [x] **Phase 2: Local Commands** - Homes system and /back fully working with persistence (completed 2026-03-15)
-- [ ] **Phase 3: TPA** - Cross-client teleport requests via ZRoutedRpc with auto-expiry
+- [x] **Phase 3: TPA** - Cross-client teleport requests via ZRoutedRpc with auto-expiry (completed 2026-03-15)
 - [ ] **Phase 4: RTP and Death Hook** - Random teleport with safe coordinate validation and death position tracking
 
 ## Phase Details
@@ -59,7 +59,7 @@ Plans:
   2. PlayerB types /tpaccept and Player A teleports to PlayerB's location
   3. If PlayerB does not type /tpaccept within the timeout, the request disappears with no memory leak
   4. TPA works on a dedicated server (not just P2P) — both players are teleported correctly via ZRoutedRpc
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 
 Plans:
 - [ ] 03-01-PLAN.md — Create TpaManager (request state + expiry) and RpcChannels (6 ZRoutedRpc handlers)
@@ -85,5 +85,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete   | 2026-03-15 |
 | 2. Local Commands | 1/1 | Complete   | 2026-03-15 |
-| 3. TPA | 1/2 | In Progress|  |
+| 3. TPA | 2/2 | Complete   | 2026-03-15 |
 | 4. RTP and Death Hook | 0/? | Not started | - |
