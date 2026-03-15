@@ -203,9 +203,10 @@ namespace ValheimEssentials
     {
         private static void Postfix()
         {
-            HomeManager.Load();
+            // HomeManager.Load() removido daqui — usa lazy loading (EnsureLoaded)
+            // porque o nome do mundo nao esta disponivel no ZNet.Awake
             RpcChannels.Register();
-            Plugin.Log.LogInfo("[ValheimEssentials] Dados de homes carregados e RPCs registrados.");
+            Plugin.Log.LogInfo("[ValheimEssentials] RPCs registrados. Homes serao carregados no primeiro uso.");
         }
     }
 

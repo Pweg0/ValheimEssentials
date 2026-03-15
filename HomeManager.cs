@@ -14,22 +14,50 @@ namespace ValheimEssentials
     {
         private static readonly Dictionary<string, Dictionary<string, Vector3>> PlayerHomes = new();
         private static string _currentFile;
+        private static bool _loaded = false;
 
         private static string GetSavePath()
         {
-            string worldName = ZNet.instance != null ? ZNet.instance.GetWorldName() : "unknown";
+            string worldName = "default";
+            try
+            {
+                if (ZNet.instance != null)
+                {
+                    string name = ZNet.instance.GetWorldName();
+                    if (!string.IsNullOrEmpty(name) && name != "")
+                        worldName = name;
+                }
+            }
+            catch
+            {
+                // GetWorldName pode falhar durante Awake — usa default
+            }
             string dir = Path.Combine(BepInEx.Paths.ConfigPath, "ValheimEssentials");
             Directory.CreateDirectory(dir);
             return Path.Combine(dir, $"homes_{worldName}.txt");
+        }
+
+        /// <summary>
+        /// Garante que os homes foram carregados. Chamado automaticamente antes de qualquer operacao.
+        /// </summary>
+        private static void EnsureLoaded()
+        {
+            if (_loaded) return;
+            Load();
         }
 
         public static void Load()
         {
             PlayerHomes.Clear();
             _currentFile = GetSavePath();
+            _loaded = true;
+            Plugin.Log.LogInfo($"[ValheimEssentials] Tentando carregar homes de: {_currentFile}");
 
             if (!File.Exists(_currentFile))
+            {
+                Plugin.Log.LogInfo($"[ValheimEssentials] Arquivo de homes nao encontrado: {_currentFile}");
                 return;
+            }
 
             foreach (string line in File.ReadAllLines(_currentFile))
             {
@@ -83,6 +111,7 @@ namespace ValheimEssentials
 
         public static bool SetHome(Player player, string homeName, Vector3 position)
         {
+            EnsureLoaded();
             string id = GetPlayerId(player);
             if (!PlayerHomes.ContainsKey(id))
                 PlayerHomes[id] = new Dictionary<string, Vector3>(StringComparer.OrdinalIgnoreCase);
@@ -108,6 +137,7 @@ namespace ValheimEssentials
 
         public static bool RemoveHome(Player player, string homeName)
         {
+            EnsureLoaded();
             string id = GetPlayerId(player);
             if (!PlayerHomes.ContainsKey(id))
                 return false;
@@ -119,6 +149,7 @@ namespace ValheimEssentials
 
         public static Vector3? GetHome(Player player, string homeName)
         {
+            EnsureLoaded();
             string id = GetPlayerId(player);
             if (!PlayerHomes.ContainsKey(id))
                 return null;
@@ -131,6 +162,7 @@ namespace ValheimEssentials
 
         public static List<string> GetHomeNames(Player player)
         {
+            EnsureLoaded();
             string id = GetPlayerId(player);
             if (!PlayerHomes.ContainsKey(id))
                 return new List<string>();
