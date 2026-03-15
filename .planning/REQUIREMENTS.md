@@ -27,7 +27,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **BACK-01**: User can return to last position before any teleport with /back
 - [x] **BACK-02**: Last position is saved automatically before every teleport (home, rtp, tpa)
-- [ ] **BACK-03**: Last position is saved on player death
+- [x] **BACK-03**: Last position is saved on player death
 
 ### RTP
 
@@ -80,7 +80,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HOME-05 | Phase 2 | Complete |
 | BACK-01 | Phase 2 | Complete |
 | BACK-02 | Phase 2 | Complete |
-| BACK-03 | Phase 4 | Pending |
+| BACK-03 | Phase 4 | Complete |
 | RTP-01 | Phase 4 | Pending |
 | RTP-02 | Phase 4 | Pending |
 | RTP-03 | Phase 4 | Pending |

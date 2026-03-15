@@ -3,14 +3,14 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: planning
-stopped_at: Phase 4 context gathered
-last_updated: "2026-03-15T20:59:18.221Z"
+stopped_at: Completed 04-01-PLAN.md
+last_updated: "2026-03-15T21:21:06.345Z"
 last_activity: 2026-03-15 — Phase 3 TPA fully implemented and approved
 progress:
   total_phases: 4
   completed_phases: 3
-  total_plans: 5
-  completed_plans: 5
+  total_plans: 7
+  completed_plans: 6
   percent: 75
 ---
 
@@ -55,6 +55,7 @@ Progress: [███████░░░] 75%
 | Phase 02-local-commands P01 | 2 | 2 tasks | 2 files |
 | Phase 03-tpa P01 | 2 | 2 tasks | 2 files |
 | Phase 03-tpa P02 | 5 | 1 tasks | 1 files |
+| Phase 04-rtp-and-death-hook P01 | 8 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -76,6 +77,8 @@ Recent decisions affecting current work:
 - [Phase 03-tpa]: Single VE_TpaNotify channel with type byte (0=error, 1=sent, 2=incoming, 3=accepted) for multiplexing message types
 - [Phase 03-tpa]: Self-TPA guard placed client-side for fast-fail UX before network roundtrip; server also guards as belt-and-suspenders
 - [Phase 03-tpa]: RpcChannels.Register() called in ZNet_Start_Patch.Postfix (not Plugin.Awake) — ZRoutedRpc.instance is null until ZNet.Start completes
+- [Phase 04-rtp-and-death-hook]: Character_OnDeath_Patch uses double guard (as Player + m_localPlayer) to fire only for local player deaths
+- [Phase 04-rtp-and-death-hook]: BackManager.PositionType nested public enum with default parameter SavePosition(player, type=Teleport) — zero breaking changes
 
 ### Pending Todos
 
@@ -90,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-15T20:59:18.205Z
-Stopped at: Phase 4 context gathered
-Resume file: .planning/phases/04-rtp-and-death-hook/04-CONTEXT.md
+Last session: 2026-03-15T21:21:06.338Z
+Stopped at: Completed 04-01-PLAN.md
+Resume file: None
