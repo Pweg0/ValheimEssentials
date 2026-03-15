@@ -202,19 +202,18 @@ namespace ValheimEssentials
     }
 
     /// <summary>
-    /// Salva a posição de morte do jogador local para permitir /back após a morte.
-    /// Só dispara para o jogador local — ignora monstros, NPCs e outros jogadores.
+    /// Salva a posição de morte do jogador local quando a lápide é criada.
+    /// CreateTombStone é chamado no Player quando ele morre — momento ideal.
     /// </summary>
-    [HarmonyPatch(typeof(Character), "OnDeath")]
-    public static class Character_OnDeath_Patch
+    [HarmonyPatch(typeof(Player), "CreateTombStone")]
+    public static class Player_CreateTombStone_Patch
     {
-        private static void Postfix(Character __instance)
+        private static void Prefix(Player __instance)
         {
-            Player player = __instance as Player;
-            if (player == null || player != Player.m_localPlayer) return;
+            if (__instance != Player.m_localPlayer) return;
 
-            BackManager.SavePosition(player, BackManager.PositionType.Death);
-            FeedbackHelper.Send("Posicao de morte salva. Use /back para voltar!");
+            BackManager.SavePosition(__instance, BackManager.PositionType.Death);
+            FeedbackHelper.Send("Posição de morte salva. Use /back para voltar!");
         }
     }
 }
