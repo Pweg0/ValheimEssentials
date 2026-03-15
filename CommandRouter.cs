@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
+using UnityEngine;
 
 namespace ValheimEssentials
 {
@@ -37,12 +39,94 @@ namespace ValheimEssentials
         {
             switch (cmd)
             {
-                // Phase 2 commands will be added here as cases:
-                // case "home": ...
-                // case "sethome": ...
-                // case "delhome": ...
-                // case "homes": ...
-                // case "back": ...
+                case "sethome":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    if (args.Length == 0)
+                    {
+                        FeedbackHelper.SendError("Você precisa dar um nome! Ex: /sethome base");
+                        return;
+                    }
+                    bool saved = HomeManager.SetHome(player, args[0], player.transform.position);
+                    if (saved)
+                        FeedbackHelper.Send($"Home '<color=yellow>{args[0]}</color>' salvo!");
+                    else
+                    {
+                        int max = Plugin.MaxHomes.Value;
+                        FeedbackHelper.SendError($"Limite de homes atingido! ({max}/{max}). Delete um com /delhome <nome>");
+                    }
+                    break;
+                }
+
+                case "home":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    if (args.Length == 0)
+                    {
+                        FeedbackHelper.SendError("Você precisa dar um nome! Ex: /home base");
+                        return;
+                    }
+                    Vector3? pos = HomeManager.GetHome(player, args[0]);
+                    if (pos == null)
+                    {
+                        FeedbackHelper.SendError($"Home '<color=yellow>{args[0]}</color>' não encontrado. Use /homes pra ver seus homes.");
+                        return;
+                    }
+                    TeleportHelper.Teleport(player, pos.Value);
+                    FeedbackHelper.Send($"Teleportado para '<color=yellow>{args[0]}</color>'!");
+                    break;
+                }
+
+                case "delhome":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    if (args.Length == 0)
+                    {
+                        FeedbackHelper.SendError("Você precisa dar um nome! Ex: /delhome base");
+                        return;
+                    }
+                    bool removed = HomeManager.RemoveHome(player, args[0]);
+                    if (removed)
+                        FeedbackHelper.Send($"Home '<color=yellow>{args[0]}</color>' deletado!");
+                    else
+                        FeedbackHelper.SendError($"Home '<color=yellow>{args[0]}</color>' não encontrado. Use /homes pra ver seus homes.");
+                    break;
+                }
+
+                case "homes":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    List<string> names = HomeManager.GetHomeNames(player);
+                    int max = Plugin.MaxHomes.Value;
+                    if (names.Count == 0)
+                    {
+                        FeedbackHelper.Send("Você não tem homes salvos. Use /sethome <nome> pra criar um!");
+                        return;
+                    }
+                    names.Sort(StringComparer.OrdinalIgnoreCase);
+                    string list = string.Join(", ", names);
+                    FeedbackHelper.Send($"Homes ({names.Count}/{max}): {list}");
+                    break;
+                }
+
+                case "back":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+                    Vector3? pos = BackManager.GetLastPosition(player);
+                    if (pos == null)
+                    {
+                        FeedbackHelper.SendError("Nenhuma posição anterior salva. Use um teleporte primeiro!");
+                        return;
+                    }
+                    TeleportHelper.Teleport(player, pos.Value);
+                    FeedbackHelper.Send("Teleportado para a posição anterior!");
+                    break;
+                }
 
                 default:
                     FeedbackHelper.Send($"Comando desconhecido: <color=yellow>/{cmd}</color>. Use /ajuda para ver os comandos.");
