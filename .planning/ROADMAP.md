@@ -32,8 +32,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 2/2 plans complete
 
 Plans:
-- [ ] 01-01-PLAN.md — Fix existing code: cooldown defaults, Steam ID keying, atomic saves, method guard
-- [ ] 01-02-PLAN.md — Create CommandRouter (chat interception) and FeedbackHelper (PT-BR messages)
+- [x] 01-01-PLAN.md — Fix existing code: cooldown defaults, Steam ID keying, atomic saves, method guard
+- [x] 01-02-PLAN.md — Create CommandRouter (chat interception) and FeedbackHelper (PT-BR messages)
 
 ### Phase 2: Local Commands
 **Goal**: Players can fully manage named homes and return to their last position — all working and persisting across server restarts
@@ -45,7 +45,10 @@ Plans:
   3. Player can type /delhome base and the home is removed from /homes output
   4. After any teleport, player can type /back and return to the position they were at before the teleport
   5. Home data file uses atomic write (temp + rename) — a crash mid-write does not corrupt the save file
-**Plans**: TBD
+**Plans:** 1 plan
+
+Plans:
+- [ ] 02-01-PLAN.md — Create TeleportHelper wrapper and wire all 5 commands into CommandRouter
 
 ### Phase 3: TPA
 **Goal**: Players can request teleport to another online player, who can accept, and the teleport executes across clients via server-authoritative RPC
@@ -77,6 +80,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete   | 2026-03-15 |
-| 2. Local Commands | 0/? | Not started | - |
+| 2. Local Commands | 0/1 | In progress | - |
 | 3. TPA | 0/? | Not started | - |
 | 4. RTP and Death Hook | 0/? | Not started | - |
