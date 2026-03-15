@@ -67,7 +67,7 @@ namespace ValheimEssentials
             if (ZNet.instance.IsServer())
             {
                 // Somos o host — enviamos o RPC para nos mesmos
-                return ZNet.instance.GetUID();
+                return ZNet.GetUID();
             }
 
             ZNetPeer serverPeer = ZNet.instance.GetServerPeer();
@@ -76,7 +76,7 @@ namespace ValheimEssentials
 
             // Fallback: tenta enviar para todos (ultimo recurso)
             Plugin.Log.LogWarning("[ValheimEssentials] GetServerPeerUid: server peer nao encontrado, usando GetUID()");
-            return ZNet.instance.GetUID();
+            return ZNet.GetUID();
         }
 
         // -------------------------------------------------------------------------
@@ -299,7 +299,7 @@ namespace ValheimEssentials
             {
                 string hostName = Player.m_localPlayer.GetPlayerName();
                 if (hostName != null && hostName.ToLowerInvariant().Contains(q))
-                    results.Add(new PlayerMatch { PeerUid = ZNet.instance.GetUID(), PlayerName = hostName });
+                    results.Add(new PlayerMatch { PeerUid = ZNet.GetUID(), PlayerName = hostName });
             }
 
             return results;
