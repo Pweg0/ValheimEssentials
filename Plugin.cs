@@ -37,9 +37,9 @@ namespace ValheimEssentials
 
             // NOTA: BepInEx grava os defaults apenas na primeira execução.
             // Jogadores com config existente precisam deletar o arquivo .cfg ou editar ManRange/MaxRange manualmente para 1000/5000.
-            RtpMinRange = Config.Bind("RTP", "MinRange", 5000,
+            RtpMinRange = Config.Bind("RTP", "MinRange", 1000,
                 "Distância mínima do teleporte aleatório");
-            RtpMaxRange = Config.Bind("RTP", "MaxRange", 15000,
+            RtpMaxRange = Config.Bind("RTP", "MaxRange", 8000,
                 "Distância máxima do teleporte aleatório");
             RtpCooldownSeconds = Config.Bind("RTP", "CooldownSeconds", 0,
                 "Cooldown do /rtp em segundos (0 = desativado)");

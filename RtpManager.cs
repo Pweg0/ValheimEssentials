@@ -5,16 +5,12 @@ namespace ValheimEssentials
 {
     /// <summary>
     /// Encontra uma posição segura em terra para o comando /rtp.
-    /// Usa coroutine para buscar sem travar o jogo.
+    /// Usa WorldGenerator.GetHeight/GetBiome que funcionam em zonas não carregadas.
     /// </summary>
     public static class RtpManager
     {
         private static bool _searching = false;
 
-        /// <summary>
-        /// Inicia a busca por uma posição segura. Usa coroutine para não travar.
-        /// Envia mensagem ao jogador e teleporta quando encontrar.
-        /// </summary>
         public static void StartSearch(Player player, float minRange, float maxRange)
         {
             if (_searching)
@@ -28,21 +24,17 @@ namespace ValheimEssentials
             Plugin.Instance.StartCoroutine(SearchCoroutine(player, minRange, maxRange));
         }
 
-        /// <summary>
-        /// Coroutine que busca posição segura em lotes de 50 tentativas por frame.
-        /// Continua até encontrar (sem limite).
-        /// </summary>
         private static IEnumerator SearchCoroutine(Player player, float minRange, float maxRange)
         {
             int totalAttempts = 0;
-            int attemptsPerFrame = 50;
+            int attemptsPerFrame = 100;
+            int maxTotalAttempts = 10000;
 
-            while (true)
+            while (totalAttempts < maxTotalAttempts)
             {
-                if (player == null || ZoneSystem.instance == null)
+                if (player == null)
                 {
                     _searching = false;
-                    FeedbackHelper.SendError("Busca cancelada.");
                     yield break;
                 }
 
@@ -51,31 +43,29 @@ namespace ValheimEssentials
                     totalAttempts++;
                     Vector3 candidate = RandomRingPoint(player.transform.position, minRange, maxRange);
 
-                    if (IsSafeLandPosition(candidate.x, candidate.z, out float groundY))
+                    if (IsSafePosition(candidate.x, candidate.z, out float groundY))
                     {
                         _searching = false;
-                        // Usa groundY direto — sem offset alto pra evitar queda
-                        Vector3 safePos = new Vector3(candidate.x, groundY + 0.5f, candidate.z);
+                        Vector3 safePos = new Vector3(candidate.x, groundY + 1f, candidate.z);
                         TeleportHelper.Teleport(player, safePos);
-                        FeedbackHelper.Send($"Teleportado para uma posição aleatória! ({totalAttempts} tentativas)");
+                        FeedbackHelper.Send($"Teleportado para uma posição aleatória!");
                         yield break;
                     }
                 }
 
-                // Aviso a cada 500 tentativas
-                if (totalAttempts % 500 == 0)
+                if (totalAttempts % 2000 == 0)
                 {
                     FeedbackHelper.Send($"Ainda buscando... ({totalAttempts} tentativas)");
                 }
 
-                // Espera um frame pra não travar o jogo
                 yield return null;
             }
+
+            // Falhou após todas as tentativas
+            _searching = false;
+            FeedbackHelper.SendError("Não foi possível encontrar uma posição segura. Tente novamente!");
         }
 
-        /// <summary>
-        /// Gera um ponto aleatório em anel ao redor do jogador (não da origem).
-        /// </summary>
         private static Vector3 RandomRingPoint(Vector3 center, float minR, float maxR)
         {
             float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
@@ -86,29 +76,34 @@ namespace ValheimEssentials
         }
 
         /// <summary>
-        /// Verifica se a posição (x, z) é terra sólida acima do nível da água.
-        /// Usa GetGroundHeight (ignora árvores e objetos) pra evitar cair de cima de árvore.
-        /// groundY >= 30f = acima do oceano.
+        /// Usa WorldGenerator pra verificar se é terra firme.
+        /// WorldGenerator funciona SEM a zona estar carregada — usa a seed do mundo.
         /// </summary>
-        private static bool IsSafeLandPosition(float x, float z, out float groundY)
+        private static bool IsSafePosition(float x, float z, out float groundY)
         {
             groundY = 0f;
-            Vector3 pos = new Vector3(x, 500f, z);
 
-            // GetGroundHeight retorna a altura do TERRENO, ignorando objetos como árvores
-            if (ZoneSystem.instance.GetGroundHeight(pos, out groundY))
-            {
-                // Acima do oceano (water level ~30) e dentro dos limites do mundo
-                return groundY >= 30f;
-            }
+            // WorldGenerator funciona com terreno não carregado
+            if (WorldGenerator.instance == null) return false;
 
-            // Fallback: tenta GetSolidHeight
-            if (ZoneSystem.instance.GetSolidHeight(pos, out groundY))
-            {
-                return groundY >= 30f;
-            }
+            // GetBiome verifica se não é oceano
+            Vector3 pos = new Vector3(x, 0f, z);
+            Heightmap.Biome biome = WorldGenerator.instance.GetBiome(pos);
 
-            return false;
+            // Rejeita oceano
+            if (biome == Heightmap.Biome.Ocean) return false;
+
+            // GetHeight retorna a altura do terreno na posição
+            groundY = WorldGenerator.instance.GetHeight(x, z);
+
+            // Rejeita posições muito baixas (abaixo do nível da água ~30)
+            if (groundY < 30f) return false;
+
+            // Rejeita posições fora dos limites do mundo (Valheim world radius ~10500)
+            float distFromCenter = Mathf.Sqrt(x * x + z * z);
+            if (distFromCenter > 10000f) return false;
+
+            return true;
         }
     }
 }
