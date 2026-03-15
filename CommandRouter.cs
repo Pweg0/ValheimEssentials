@@ -168,6 +168,26 @@ namespace ValheimEssentials
                     break;
                 }
 
+                case "rtp":
+                {
+                    Player player = Player.m_localPlayer;
+                    if (player == null) return;
+
+                    float minR = Plugin.RtpMinRange.Value;
+                    float maxR = Plugin.RtpMaxRange.Value;
+                    Vector3? safePos = RtpManager.FindSafePosition(minR, maxR);
+
+                    if (safePos == null)
+                    {
+                        FeedbackHelper.SendError("Nao foi possivel encontrar uma posicao segura. Tente novamente!");
+                        return;
+                    }
+
+                    TeleportHelper.Teleport(player, safePos.Value);
+                    FeedbackHelper.Send("Teleportado para uma posicao aleatoria!");
+                    break;
+                }
+
                 default:
                     FeedbackHelper.Send($"Comando desconhecido: <color=yellow>/{cmd}</color>. Use /ajuda para ver os comandos.");
                     break;
