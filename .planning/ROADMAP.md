@@ -74,7 +74,11 @@ Plans:
   2. /rtp uses distantTeleport: true so it never causes a black screen in unloaded zones
   3. If no safe coordinate is found after retry cap, player receives a failure message and is not teleported
   4. When a player dies, /back takes them to their death location (not their last manual teleport)
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 04-01-PLAN.md — BackManager PositionType refactor, death hook, and context-aware /back messages
+- [ ] 04-02-PLAN.md — RtpManager with terrain validation and /rtp command wiring
 
 ## Progress
 
@@ -86,4 +90,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | 1. Foundation | 2/2 | Complete   | 2026-03-15 |
 | 2. Local Commands | 1/1 | Complete   | 2026-03-15 |
 | 3. TPA | 2/2 | Complete   | 2026-03-15 |
-| 4. RTP and Death Hook | 0/? | Not started | - |
+| 4. RTP and Death Hook | 0/2 | Planning complete | - |
