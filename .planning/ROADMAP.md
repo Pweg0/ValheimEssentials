@@ -59,7 +59,11 @@ Plans:
   2. PlayerB types /tpaccept and Player A teleports to PlayerB's location
   3. If PlayerB does not type /tpaccept within the timeout, the request disappears with no memory leak
   4. TPA works on a dedicated server (not just P2P) — both players are teleported correctly via ZRoutedRpc
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 03-01-PLAN.md — Create TpaManager (request state + expiry) and RpcChannels (6 ZRoutedRpc handlers)
+- [ ] 03-02-PLAN.md — Wire /tpa and /tpaccept into CommandRouter and register RPCs in ZNet_Start_Patch
 
 ### Phase 4: RTP and Death Hook
 **Goal**: Players can teleport to a random safe world location, and /back works after death in addition to manual teleports
@@ -81,5 +85,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 |-------|----------------|--------|-----------|
 | 1. Foundation | 2/2 | Complete   | 2026-03-15 |
 | 2. Local Commands | 1/1 | Complete   | 2026-03-15 |
-| 3. TPA | 0/? | Not started | - |
+| 3. TPA | 0/2 | Planning complete | - |
 | 4. RTP and Death Hook | 0/? | Not started | - |
