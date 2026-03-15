@@ -29,7 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Typing an unknown command produces a "Unknown command" feedback message in chat
   4. HomeManager and BackManager use Steam ID as the dictionary key, confirmed by code inspection
   5. A method-existence guard in Plugin.Awake() logs a prominent error if the Harmony target method is missing
-**Plans**: TBD
+**Plans:** 2 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Fix existing code: cooldown defaults, Steam ID keying, atomic saves, method guard
+- [ ] 01-02-PLAN.md — Create CommandRouter (chat interception) and FeedbackHelper (PT-BR messages)
 
 ### Phase 2: Local Commands
 **Goal**: Players can fully manage named homes and return to their last position — all working and persisting across server restarts
@@ -72,7 +76,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/? | Not started | - |
+| 1. Foundation | 0/2 | Planning complete | - |
 | 2. Local Commands | 0/? | Not started | - |
 | 3. TPA | 0/? | Not started | - |
 | 4. RTP and Death Hook | 0/? | Not started | - |
